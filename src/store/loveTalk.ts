@@ -8,7 +8,7 @@ let loveTalkList = reactive([
     { id: 'A002', title: '你今天一定很累吧？在我心里跑了一天' },
 ])
 
-export const useLoveTalkStore = defineStore("laveTalk", 
+export const useLoveTalkStore = defineStore("loveTalk", 
     {
     state() {
         return {

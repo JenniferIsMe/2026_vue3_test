@@ -1,7 +1,6 @@
 <script setup lang="ts" name="count">
 import { ref } from 'vue';
-import { useCountStore } from '../../store/count';
-// import { useCountStore } from '@/store/count';
+import { useCountStore } from '@/store/count';
 import { storeToRefs } from 'pinia';
 import emitter from '../../utils/emitter';
 
@@ -30,7 +29,8 @@ const addNum = () => {
 const changeData = () => {
     countStore.$patch({
         animal: '狮子',
-        flower: '向日葵'
+        flower: '向日葵',
+        tiger:'不知名类别'
     })
 }
 
@@ -49,14 +49,24 @@ const minusNum = () => {
 
     countStore.minus(count.value)
 }
+// let {tiger} = storeToRefs(countStore)
+let {tiger} = countStore
 
 // 直接解构 Store 会丢失响应性，需借助 storeToRefs 要保持响应性，因此用storeToRefs() （需state和getters类型的数据，才能用storeToRefs）
-let {animal , flower, price,getValue} = storeToRefs(countStore)
+let { animal, flower, price, getValue } = storeToRefs(countStore)
 
-countStore.$subscribe((mutable,state) =>{
-    console.log('$subscribe功能测试',mutable,state );
-    
+
+countStore.$subscribe((mutable, state) => {
+    console.log('$subscribe功能测试', mutable, state);
+
 })
+
+function test() {
+    let aa = [1, 2, 3, null, undefined, '日历'];
+    console.log(aa.join('#'));
+    console.log('测试数组的方法已执行');
+}
+test();
 
 
 </script>
@@ -66,10 +76,12 @@ countStore.$subscribe((mutable,state) =>{
 
         <div class="out">
             <div class="inner">
-                <p>批量修改测试：{{ animal }} -- {{ flower }} --价格： {{ price }}</p>
+                <p>批量修改测试：{{ animal }} -- {{ flower }} --价格： {{ price }} </p>
                 <p>getter里的数据解构：sum翻10倍：{{ getValue }}</p>
                 <p>当前求和为<span class="special">{{ countStore.sum }}</span></p>
                 <p>当前所选的值<span class="special">{{ count }}</span></p>
+                <p>老虎类别：{{ countStore.tiger }} &nbsp;&nbsp; {{ tiger }}</p>
+                
                 <select name="" id="sl_value" v-model.number="count">
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -80,6 +92,7 @@ countStore.$subscribe((mutable,state) =>{
                 <button class="bt_fuhao" @click="minusNum">减</button>
                 <button class="bt_fuhao pt" @click="changeData">change</button>
                 <button class="bt_fuhao pt" @click="countStore.zhangJia">涨价</button>
+                <button class="bt_fuhao pt" @click="countStore.changeTiger">修改大老虎</button>
             </div>
         </div>
     </div>
@@ -88,8 +101,8 @@ countStore.$subscribe((mutable,state) =>{
 </template>
 <style scoped>
 .out {
-    width: 600px;
-    height: 250px;
+    width: 900px;
+    height: 400px;
     border-radius: 15px;
     background-color: beige;
     display: flex;
@@ -104,7 +117,7 @@ countStore.$subscribe((mutable,state) =>{
 }
 
 .bt_fuhao {
-    width: 80px;
+    width: 130px;
     height: 40px;
     text-align: center;
     background-color: lightpink;

@@ -23,7 +23,7 @@ import EmitView from './views/emit_mitt/MittView.vue';
     <!-- <SlotCpn></SlotCpn> -->
 
     <!-- 自定义ref的用法 customRef的用法 -->
-    <CustomViewCpn></CustomViewCpn>
+    <!-- <CustomViewCpn></CustomViewCpn> -->
 
     <!-- 透传 -->
     <!-- <AttrsFather></AttrsFather> -->
@@ -34,9 +34,9 @@ import EmitView from './views/emit_mitt/MittView.vue';
     <!-- <TabBar></TabBar> -->
 
     <!-- pinia测试 -->
-    <!-- <Count></Count>
+    <Count></Count>
     <LoveTalk></LoveTalk>
-    <Pet></Pet> -->
+    <Pet></Pet>
 
     <!-- v-model底层原理与emit测试 -->
     <!-- <FatherView></FatherView>
